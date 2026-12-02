@@ -59,6 +59,8 @@ import {
 import type { DeckViewer, PromptProduct } from "./DeckPrompts";
 import { ProductTryLinks } from "./PhoneHandoff";
 import { CURATED_PRODUCT_LABEL } from "@/lib/curated-products";
+import { isUuid } from "@/lib/slug";
+import { ProductViewTracker } from "./ProductViewTracker";
 
 /** The columns this reads. Both pages' own selects carry them. */
 export type ProductDetailPost = {
@@ -137,6 +139,7 @@ export function ProductDetail({
 
   return (
     <div>
+      {isUuid(post.id) && <ProductViewTracker key={post.id} productId={post.id} />}
       {notice && <div className="mb-8">{notice}</div>}
 
       {/* Not prefetched: in production every product page would otherwise
