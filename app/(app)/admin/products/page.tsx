@@ -15,6 +15,7 @@ import { AdminProductList } from "./AdminProductList";
 import { CuratedProductEditor } from "./CuratedProductEditor";
 
 const PAGE_SIZE = 12;
+export const maxDuration = 60;
 
 export default async function AdminProductsPage({
   searchParams,

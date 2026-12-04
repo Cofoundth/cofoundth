@@ -350,14 +350,20 @@ function DraftRow({
             ))}
           </div>
           <ScreenshotPicker shots={shots} id={`${draft.id}-images`} minImages={0} />
-          <Textarea
-            id={`${draft.id}-screenshots`}
-            label={tr("Screenshot links (optional)")}
-            placeholder={tr("One HTTPS link per line")}
-            rows={2}
-            value={input.screenshots}
-            onChange={(event) => onChange("screenshots", event.target.value)}
-          />
+          <div className="space-y-1">
+            <Textarea
+              id={`${draft.id}-screenshots`}
+              aria-describedby={`${draft.id}-screenshots-hint`}
+              label={tr("Screenshot links (optional)")}
+              placeholder={tr("One HTTPS link per line")}
+              rows={2}
+              value={input.screenshots}
+              onChange={(event) => onChange("screenshots", event.target.value)}
+            />
+            <p id={`${draft.id}-screenshots-hint`} className="text-xs text-ink-muted">
+              {tr("Use direct HTTPS image links up to 5 MB each. Images are copied when you publish.")}
+            </p>
+          </div>
           <Button type="button" variant="secondary" size="sm" disabled={shots.preparing} onClick={onRemove}>
             {tr("Remove row")}
           </Button>

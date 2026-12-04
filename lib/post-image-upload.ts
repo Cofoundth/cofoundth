@@ -22,7 +22,7 @@ function imageFileError(file: File): string | null {
   return null;
 }
 
-async function uploadPostImage(
+export async function uploadPostImage(
   userId: string,
   file: File,
 ): Promise<(Upload & { error?: undefined }) | { error: string; url?: undefined; path?: undefined }> {
